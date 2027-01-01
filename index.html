@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartik Rajbhar — Cloud &amp; Infrastructure Engineer</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --border: #e2e8f0;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 { font-size: 1.85rem; margin-bottom: 0.25rem; }
+    .subtitle { color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+    .bio { color: var(--muted); margin-bottom: 1.25rem; }
+    .links a {
+      display: inline-block;
+      margin-right: 1rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .links a:hover { text-decoration: underline; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tag {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .project { margin-bottom: 1.5rem; }
+    .project:last-child { margin-bottom: 0; }
+    .project h3 { font-size: 1.1rem; margin-bottom: 0.35rem; }
+    .project p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #1e293b;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Kartik Rajbhar</h1>
+      <div class="subtitle">Cloud, Server &amp; Network Infrastructure Engineer</div>
+      <p class="bio">
+        Infrastructure specialist focused on virtualization clusters, enterprise networking, Linux administration, and hybrid cloud operations. Experienced in maintaining high-availability server environments, VLAN segmentation, and data center hardware operations.
+      </p>
+      <div class="links">
+        <a href="mailto:kartikrajbhar7400344646@gmail.com">Email</a>
+        <a href="https://github.com/kartikrajbhar7400344646-arch/kartik-rajbhar" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/feed/" target="_blank">LinkedIn</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Core Infrastructure Stack</h2>
+      <div class="skills-grid">
+        <span class="tag">Proxmox VE</span>
+        <span class="tag">Linux (Ubuntu / Debian)</span>
+        <span class="tag">AWS &amp; Microsoft Azure</span>
+        <span class="tag">Cisco Routing &amp; Switching (CCNA)</span>
+        <span class="tag">VLANs &amp; Subnetting</span>
+        <span class="tag">Active Directory</span>
+        <span class="tag">MinIO Object Storage</span>
+        <span class="tag">Data Center Operations</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Featured Infrastructure Projects</h2>
+
+      <div class="project">
+        <h3>1. Proxmox VE Multi-Node High-Availability Lab (CLUSTER-I)</h3>
+        <p>
+          Designed and deployed a 4-node virtualization and database lab cluster on an isolated <code>10.0.0.0/24</code> management subnet to test VM failover, shared storage, and database replication.
+        </p>
+        <pre>
+[ Management Network: 10.0.0.0/24 ]
+ ├── PM-NODE-I  (10.0.0.101)  --> Proxmox Compute &amp; VM Host
+ ├── PM-NODE-II (10.0.0.102)  --> Proxmox Compute &amp; Failover Node
+ ├── DB-I       (10.0.0.103)  --> Primary Database Server
+ └── DB-II      (10.0.0.104)  --> Secondary / Replica Database Node</pre>
+      </div>
+
+      <div class="project">
+        <h3>2. Enterprise VLAN &amp; Switch Segmentation</h3>
+        <p>
+          Configured multi-VLAN trunking and access ports across enterprise switches to isolate management traffic, end-user workstations, and server subnets, improving network security and broadcast control.
+        </p>
+      </div>
+
+      <div class="project">
+        <h3>3. Self-Hosted S3-Compatible Storage (MinIO)</h3>
+        <p>
+          Deployed a private object storage server using MinIO on Linux to handle automated VM backups and local lab artifacts.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications &amp; Education</h2>
+      <ul style="padding-left: 1.25rem; color: var(--muted);">
+        <li><strong>Master in Cloud Computing</strong> — Jetking</li>
+        <li><strong>CCNA (Cisco Certified Network Associate)</strong> — Routing, Switching &amp; Network Fundamentals</li>
+      </ul>
+    </section>
+
+    <footer>
+      Hosted on GitHub Pages • Built with clean HTML &amp; CSS
+    </footer>
+  </div>
+</body>
+</html>
