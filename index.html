@@ -82,10 +82,8 @@ h1 { font-size: 2.4rem; font-weight: 800; background: linear-gradient(90deg, #ff
   <div class="sec-title">// HANDS_ON_LAPTOP_HYPERVISOR_LAB (CLUSTER-I)</div>
   <section class="box">
     <span class="badge">SELF-BUILT VIRTUAL LAB ON LAPTOP HYPERVISOR</span>
-    <p style="color:var(--muted);font-size:0.9rem;">Recreated and tested a complete multi-tier enterprise architecture inside a local hypervisor lab to practice firewall routing, WAF reverse-proxying, Proxmox clustering, and MinIO S3 object storage replication.</p>
-    <div class="flow-box">
-      [WAN / Interlink 172.31.255.0/30] &rarr; [OPNsense Firewall &amp; VPN: 10.0.0.1] &rarr; [SafeLine WAF &amp; Load Balancer: 10.0.0.2] &rarr; [Perimeter Switch] &rarr; [Proxmox Cluster &amp; MinIO Storage]
-    </div>
+    <p style="color:var(--muted);font-size:0.9rem;">Recreated and tested a complete multi-tier enterprise architecture inside a local hypervisor lab on my laptop to practice firewall routing, WAF reverse-proxying, Proxmox clustering, and MinIO S3 object storage replication.</p>
+    <div class="flow-box">[WAN / Interlink 172.31.255.0/30] &rarr; [OPNsense Firewall &amp; VPN: 10.0.0.1] &rarr; [SafeLine WAF &amp; Load Balancer: 10.0.0.2] &rarr; [Perimeter Switch] &rarr; [Proxmox Cluster &amp; MinIO Storage]</div>
     <div class="grid-4">
       <div class="node"><div class="node-top"><span>PM-NODE-I</span><span class="dot"></span></div><div class="node-ip">10.0.0.101</div><div class="node-desc">Proxmox Compute &amp; VM Host (Lab)</div></div>
       <div class="node"><div class="node-top"><span>PM-NODE-II</span><span class="dot"></span></div><div class="node-ip">10.0.0.102</div><div class="node-desc">Secondary Proxmox Node (Lab)</div></div>
