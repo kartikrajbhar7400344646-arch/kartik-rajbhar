@@ -5,98 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kartik Rajbhar // Network &amp; Infrastructure Engineer</title>
 <style>
-:root { --bg: #050811; --card: rgba(13,19,38,0.92); --border: rgba(0,240,255,0.26); --cyan: #00f0ff; --green: #00ff88; --purple: #9d4edd; --text: #e2e8f0; --muted: #94a3b8; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
-.bg-grid { position: fixed; inset: 0; width: 200%; height: 200%; background-image: linear-gradient(to right, rgba(0,240,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,240,255,0.06) 1px, transparent 1px); background-size: 42px 42px; animation: moveGrid 18s linear infinite; z-index: -1; pointer-events: none; }
-@keyframes moveGrid { 0% { transform: translate(0,0); } 100% { transform: translate(-42px,-42px); } }
-.container { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-.status-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; align-items: center; background: rgba(0,240,255,0.07); border: 1px solid var(--border); padding: 0.6rem 1.2rem; border-radius: 50px; font-family: monospace; font-size: 0.82rem; margin-bottom: 1.8rem; }
-.dot { display: inline-block; width: 9px; height: 9px; background: var(--green); border-radius: 50%; margin-right: 8px; box-shadow: 0 0 10px var(--green); animation: blink 1.4s infinite; }
-@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-.hero { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2.2rem; margin-bottom: 2rem; position: relative; overflow: hidden; box-shadow: 0 0 35px rgba(0,240,255,0.08); }
-.hero::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--cyan), var(--purple), var(--green)); }
-h1 { font-size: 2.4rem; font-weight: 800; background: linear-gradient(90deg, #fff, var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.35rem; }
-.typing-line { font-family: monospace; color: var(--green); font-size: 1.05rem; margin-bottom: 1rem; min-height: 1.6em; }
-.cursor { display: inline-block; width: 8px; background: var(--green); animation: blink 0.8s infinite; }
-.bio { color: var(--muted); max-width: 760px; margin-bottom: 1.2rem; font-size: 0.96rem; }
-.contact-strip { font-family: monospace; font-size: 0.84rem; color: var(--cyan); margin-bottom: 1.4rem; }
-.btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
-.btn { text-decoration: none; padding: 0.65rem 1.3rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; font-family: monospace; transition: 0.25s; }
-.btn-primary { background: var(--cyan); color: #050811; box-shadow: 0 0 18px rgba(0,240,255,0.4); }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(0,240,255,0.8); }
-.btn-outline { border: 1px solid var(--border); color: var(--text); }
-.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
-.sec-title { font-family: monospace; font-size: 1.08rem; color: var(--cyan); margin: 2.2rem 0 1rem; display: flex; align-items: center; gap: 0.6rem; }
-.sec-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
-.badge { display: inline-block; background: rgba(0,255,136,0.12); border: 1px solid rgba(0,255,136,0.4); color: var(--green); font-family: monospace; font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 4px; margin-bottom: 0.65rem; }
-.box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.2rem; }
-.flow-box { background: #03060d; border: 1px dashed rgba(0,240,255,0.35); border-radius: 10px; padding: 1rem; font-family: monospace; font-size: 0.82rem; color: var(--cyan); margin: 1rem 0; overflow-x: auto; line-height: 1.5; }
-.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 1rem; margin-top: 1rem; }
-.node { background: #050811; border: 1px solid rgba(0,255,136,0.3); border-radius: 10px; padding: 1rem; transition: 0.3s; }
-.node:hover { transform: translateY(-4px); border-color: var(--green); box-shadow: 0 8px 20px rgba(0,255,136,0.15); }
-.node-top { display: flex; justify-content: space-between; align-items: center; font-family: monospace; font-weight: 700; color: #fff; }
-.node-ip { font-family: monospace; font-size: 0.85rem; color: var(--cyan); margin: 0.35rem 0; }
-.node-desc { font-size: 0.82rem; color: var(--muted); }
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 1.1rem; }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; transition: 0.3s; }
-.card:hover { transform: translateY(-4px); border-color: var(--cyan); box-shadow: 0 8px 25px rgba(0,240,255,0.12); }
-.card h3 { color: #fff; font-size: 1.05rem; margin-bottom: 0.45rem; }
-.card p { color: var(--muted); font-size: 0.9rem; }
-.timeline { display: flex; flex-direction: column; gap: 1rem; }
-.exp-item { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--cyan); border-radius: 12px; padding: 1.3rem 1.5rem; }
-.exp-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.25rem; }
-.exp-role { font-weight: 700; color: #fff; font-size: 1.05rem; }
-.exp-date { font-family: monospace; font-size: 0.82rem; color: var(--green); }
-.exp-company { font-family: monospace; font-size: 0.86rem; color: var(--cyan); margin-bottom: 0.6rem; }
-.exp-list { padding-left: 1.15rem; color: var(--muted); font-size: 0.9rem; }
-.exp-list li { margin-bottom: 0.3rem; }
-.skills { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-.pill { background: rgba(0,240,255,0.08); border: 1px solid var(--border); color: var(--cyan); padding: 0.4rem 0.85rem; border-radius: 6px; font-family: monospace; font-size: 0.82rem; transition: 0.25s; }
-.pill:hover { background: var(--cyan); color: #050811; }
-.terminal { background: #020408; border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; font-family: monospace; font-size: 0.86rem; color: var(--green); margin-top: 2rem; }
-.ping-btn { background: transparent; border: 1px solid var(--green); color: var(--green); padding: 0.45rem 1rem; border-radius: 5px; cursor: pointer; font-family: inherit; margin-top: 0.8rem; transition: 0.2s; }
-.ping-btn:hover { background: var(--green); color: #020408; }
+:root{--bg:#050811;--card:rgba(13,19,38,0.92);--border:rgba(0,240,255,0.26);--cyan:#00f0ff;--green:#00ff88;--purple:#9d4edd;--text:#e2e8f0;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.bg-grid{position:fixed;inset:0;width:200%;height:200%;background-image:linear-gradient(to right,rgba(0,240,255,0.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,240,255,0.06) 1px,transparent 1px);background-size:42px 42px;animation:moveGrid 18s linear infinite;z-index:-1;pointer-events:none}
+@keyframes moveGrid{0%{transform:translate(0,0)}100%{transform:translate(-42px,-42px)}}
+.container{max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.status-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem;align-items:center;background:rgba(0,240,255,0.07);border:1px solid var(--border);padding:0.6rem 1.2rem;border-radius:50px;font-family:monospace;font-size:0.82rem;margin-bottom:1.8rem}
+.dot{display:inline-block;width:9px;height:9px;background:var(--green);border-radius:50%;margin-right:8px;box-shadow:0 0 10px var(--green);animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.35}}
+.hero{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2.2rem;margin-bottom:2rem;position:relative;overflow:hidden;box-shadow:0 0 35px rgba(0,240,255,0.08)}
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green))}
+h1{font-size:2.4rem;font-weight:800;background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.35rem}
+.typing-line{font-family:monospace;color:var(--green);font-size:1.05rem;margin-bottom:1rem;min-height:1.6em}
+.cursor{display:inline-block;width:8px;background:var(--green);animation:blink 0.8s infinite}
+.bio{color:var(--muted);max-width:760px;margin-bottom:1.2rem;font-size:0.96rem}
+.contact-strip{font-family:monospace;font-size:0.84rem;color:var(--cyan);margin-bottom:1.4rem}
+.btns{display:flex;flex-wrap:wrap;gap:0.8rem}
+.btn{text-decoration:none;padding:0.65rem 1.3rem;border-radius:8px;font-weight:600;font-size:0.88rem;font-family:monospace;transition:0.25s}
+.btn-primary{background:var(--cyan);color:#050811;box-shadow:0 0 18px rgba(0,240,255,0.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(0,240,255,0.8)}
+.btn-outline{border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.sec-title{font-family:monospace;font-size:1.08rem;color:var(--cyan);margin:2.2rem 0 1rem;display:flex;align-items:center;gap:0.6rem}
+.sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.tag{display:inline-block;background:rgba(0,255,136,0.12);border:1px solid rgba(0,255,136,0.4);color:var(--green);font-family:monospace;font-size:0.72rem;padding:0.2rem 0.6rem;border-radius:4px;margin-bottom:0.65rem}
+.box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-bottom:1.2rem}
+.flow-box{background:#03060d;border:1px dashed rgba(0,240,255,0.35);border-radius:10px;padding:1rem;font-family:monospace;font-size:0.82rem;color:var(--cyan);margin:1rem 0;overflow-x:auto;line-height:1.5}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1rem;margin-top:1rem}
+.node{background:#050811;border:1px solid rgba(0,255,136,0.3);border-radius:10px;padding:1rem;transition:0.3s}
+.node:hover{transform:translateY(-4px);border-color:var(--green);box-shadow:0 8px 20px rgba(0,255,136,0.15)}
+.node-top{display:flex;justify-content:space-between;align-items:center;font-family:monospace;font-weight:700;color:#fff}
+.node-ip{font-family:monospace;font-size:0.85rem;color:var(--cyan);margin:0.35rem 0}
+.node-desc{font-size:0.82rem;color:var(--muted)}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:1.1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:0.3s}
+.card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 8px 25px rgba(0,240,255,0.12)}
+.card h3{color:#fff;font-size:1.05rem;margin-bottom:0.45rem}
+.card p{color:var(--muted);font-size:0.9rem}
+.timeline{display:flex;flex-direction:column;gap:1rem}
+.exp-item{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--cyan);border-radius:12px;padding:1.3rem 1.5rem}
+.exp-header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.4rem;margin-bottom:0.25rem}
+.exp-role{font-weight:700;color:#fff;font-size:1.05rem}
+.exp-date{font-family:monospace;font-size:0.82rem;color:var(--green)}
+.exp-company{font-family:monospace;font-size:0.86rem;color:var(--cyan);margin-bottom:0.6rem}
+.exp-list{padding-left:1.15rem;color:var(--muted);font-size:0.9rem}
+.exp-list li{margin-bottom:0.3rem}
+.skills{display:flex;flex-wrap:wrap;gap:0.55rem}
+.pill{background:rgba(0,240,255,0.08);border:1px solid var(--border);color:var(--cyan);padding:0.4rem 0.85rem;border-radius:6px;font-family:monospace;font-size:0.82rem;transition:0.25s}
+.pill:hover{background:var(--cyan);color:#050811}
+.terminal{background:#020408;border:1px solid var(--border);border-radius:12px;padding:1.25rem;font-family:monospace;font-size:0.86rem;color:var(--green);margin-top:2rem}
+.ping-btn{background:transparent;border:1px solid var(--green);color:var(--green);padding:0.45rem 1rem;border-radius:5px;cursor:pointer;font-family:inherit;margin-top:0.8rem;transition:0.2s}
+.ping-btn:hover{background:var(--green);color:#020408}
 </style>
 </head>
 <body>
 <div class="bg-grid"></div>
-<div class="container">
-  <div class="status-bar">
-    <div><span class="dot"></span>MUMBAI, INDIA // NOC &amp; INFRASTRUCTURE OPERATIONS</div>
-    <div id="clock">00:00:00 IST</div>
-  </div>
-
-  <header class="hero">
-    <h1>KARTIK RAJBHAR</h1>
-    <div class="typing-line">&gt; <span id="typed"></span><span class="cursor">&nbsp;</span></div>
-    <p class="bio">Hardware &amp; Network Engineer with 2+ years of hands-on experience supporting 400+ endpoints, enterprise LAN/VLAN switching, Active Directory, and multi-OS environments (Linux, Windows, macOS). Passionate about replicating and mastering full-stack virtualization, firewall, and object-storage architectures inside local hypervisor labs.</p>
-    <div class="contact-strip">Mumbai, Maharashtra &bull; +91 93215 84033 &bull; kartikrajbhar7400344646@gmail.com</div>
-    <div class="btns">
-      <a href="mailto:kartikrajbhar7400344646@gmail.com" class="btn btn-primary">INITIATE CONTACT</a>
-      <a href="https://github.com" target="_blank" class="btn btn-outline">GITHUB // REPOS</a>
-      <a href="https://linkedin.com" target="_blank" class="btn btn-outline">LINKEDIN // PROFILE</a>
-    </div>
-  </header>
-
-  <div class="sec-title">// HANDS_ON_LAPTOP_HYPERVISOR_LAB (CLUSTER-I)</div>
-  <section class="box">
-    <span class="badge">SELF-BUILT VIRTUAL LAB ON LAPTOP HYPERVISOR</span>
-    <p style="color:var(--muted);font-size:0.9rem;">Recreated and tested a complete multi-tier enterprise architecture inside a local hypervisor lab on my laptop to practice firewall routing, WAF reverse-proxying, Proxmox clustering, and MinIO S3 object storage replication.</p>
-    <div class="flow-box">[WAN / Interlink 172.31.255.0/30] &rarr; [OPNsense Firewall &amp; VPN: 10.0.0.1] &rarr; [SafeLine WAF &amp; Load Balancer: 10.0.0.2] &rarr; [Perimeter Switch] &rarr; [Proxmox Cluster &amp; MinIO Storage]</div>
-    <div class="grid-4">
-      <div class="node"><div class="node-top"><span>PM-NODE-I</span><span class="dot"></span></div><div class="node-ip">10.0.0.101</div><div class="node-desc">Proxmox Compute &amp; VM Host (Lab)</div></div>
-      <div class="node"><div class="node-top"><span>PM-NODE-II</span><span class="dot"></span></div><div class="node-ip">10.0.0.102</div><div class="node-desc">Secondary Proxmox Node (Lab)</div></div>
-      <div class="node"><div class="node-top"><span>DB-I</span><span class="dot"></span></div><div class="node-ip">10.0.0.103</div><div class="node-desc">Primary Database Node (Lab)</div></div>
-      <div class="node"><div class="node-top"><span>DB-II</span><span class="dot"></span></div><div class="node-ip">10.0.0.104</div><div class="node-desc">Replica Database Node (Lab)</div></div>
-    </div>
-  </section>
-
-  <div class="sec-title">// LAB_ARCHITECTURE_COMPONENTS_PRACTICED</div>
-  <div class="grid-3">
-    <div class="card">
-      <span class="badge">HYPERVISOR LAB PRACTICE</span>
-      <h3>OPNsense &amp; SafeLine Edge Stack</h3>
-      <p>Configured OPNsense (10.0.0.1) for firewall rules, routing, and VPN tunnels, paired with SafeLine (10.0.0.2) for WAF, SSL termination, and reverse-proxy load balancing.</p>
-    </div>
-    <div class="card">
+<div class="container" id="app"></div>
+<script>
+const app = document.getElementById("app");
+app.innerHTML = [
+  '<div class="status-bar"><div><span class="dot"></span>MUMBAI, INDIA // NOC &amp; INFRASTRUCTURE OPERATIONS</div><div id="clock">00:00:00 IST</div></div>',
+  '<header class="hero"><h1>KARTIK RAJBHAR</h1><div class="typing-line">&gt; <span id="typed"></span><span class="cursor">&nbsp;</span></div><p class="bio">Hardware &amp; Network Engineer with 2+ years of hands-on experience supporting 400+ endpoints, enterprise LAN/VLAN switching, Active Directory, and multi-OS environments (Linux, Windows, macOS). Replicated and tested full-stack virtualization, firewall, and object-storage architectures inside local hypervisor labs on my laptop.</p><div class="contact-strip">Mumbai, Maharashtra &bull; +91 93215 84033 &bull; kartikrajbhar7400344646@gmail.com</div><div class="btns"><a href="mailto:kartikrajbhar7400344646@gmail.com" class="btn btn-primary">INITIATE CONTACT</a><a href="https://github.com" target="_blank" class="btn btn-outline">GITHUB // REPOS</a><a href="https://linkedin.com" target="_blank" class="btn btn-outline">LINKEDIN // PROFILE</a></div></header>',
+  '<div class="sec-title">// HANDS_ON_LAPTOP_HYPERVISOR_LAB (CLUSTER-I)</div>',
+  '<section class="box"><div class="tag">SELF-BUILT VIRTUAL LAB ON LAPTOP HYPERVISOR</div><p style="color:var(--muted);font-size:0.9rem;">Recreated and tested a complete multi-tier enterprise architecture inside a local hypervisor lab on my laptop to practice firewall routing, WAF reverse-proxying, Proxmox clustering, and MinIO S3 object storage replication.</p><div class="flow-box">[WAN / Interlink 172.31.255.0/30] &rarr; [OPNsense Firewall &amp; VPN: 10.0.0.1] &rarr; [SafeLine WAF &amp; Load Balancer: 10.0.0.2] &rarr; [Perimeter Switch] &rarr; [Proxmox Cluster &amp; MinIO Storage]</div><div class="grid-4"><div class="node"><div class="node-top"><span>PM-NODE-I</span><span class="dot"></span></div><div class="node-ip">10.0.0.101</div><div class="node-desc">Proxmox Compute &amp; VM Host (Lab)</div></div><div class="node"><div class="node-top"><span>PM-NODE-II</span><span class="dot"></span></div><div class="node-ip">10.0.0.102</div><div class="node-desc">Secondary Proxmox Node (Lab)</div></div><div class="node"><div class="node-top"><span>DB-I</span><span class="dot"></span></div><div class="node-ip">10.0.0.103</div><div class="node-desc">Primary Database Node (Lab)</div></div><div class="node"><div class="node-top"><span>DB-II</span><span class="dot"></span></div><div class="node-ip">10.0.0.104</div><div class="node-desc">Replica Database Node (Lab)</div></div></div></section>',
+  '<div class="sec-title">// LAB_ARCHITECTURE_COMPONENTS_PRACTICED</div>',
+  '<div class="grid-3"><div class="card"><div class="tag">HYPERVISOR LAB PRACTICE</div><h3>OPNsense &amp; SafeLine Edge Stack</h3><p>Configured OPNsense (10.0.0.1) for firewall rules, routing, and VPN tunnels, paired with SafeLine (10.0.0.2) for WAF, SSL termination, and reverse-proxy load balancing.</p></div><div class="card"><div class="tag">HYPERVISOR LAB PRACTICE</div><h3>Ubuntu MinIO Object Storage</h3><p>Deployed virtualized Ubuntu Silo (MinIO) nodes for S3-compatible Production Buckets and dedicated Backup Buckets (10.0.0.131) over a 1Gbps interlink lab.</p></div><div class="card"><div class="tag">PACKET TRACER &amp; NOC LABS</div><h3>VLAN Trunking &amp; Wireshark</h3><p>Practiced 802.1Q VLAN segmentation, port security, DHCP/DNS services, and live TCP/IP packet capture diagnostics.</p></div></div>',
+  '<div class="sec-title">// PROFESSIONAL_EXPERIENCE</div>',
