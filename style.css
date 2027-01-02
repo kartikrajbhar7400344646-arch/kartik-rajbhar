@@ -3,3 +3,110 @@
 @media(max-width:760px){.site-header{height:66px;padding:0 18px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:65px;left:0;right:0;background:#0b1422;border-bottom:1px solid var(--line);padding:18px 22px;z-index:5;flex-direction:column;align-items:flex-start;gap:17px}.nav.open{display:flex}.section-wrap{padding-left:20px;padding-right:20px}.hero{grid-template-columns:1fr;gap:30px;padding-top:55px;min-height:auto}.hero h1{font-size:68px}.hero-visual{height:320px}.hero-index{display:none}.about-grid{grid-template-columns:1fr;gap:20px}.fact-panel{max-width:500px}.experience-top{flex-direction:column;gap:3px}.experience time{padding:0}.lab-intro{align-items:flex-start}.lab-stamp{display:none}.arch-row.four{grid-template-columns:repeat(2,1fr)}.lab-cards{grid-template-columns:repeat(2,1fr)}.lab-card p{min-height:0}.education-grid{grid-template-columns:1fr}.footer{flex-wrap:wrap}.section-block{padding-top:40px;padding-bottom:30px}}
 @media(max-width:480px){.hero h1{font-size:58px;letter-spacing:-3px}.hero-visual{height:285px}.node-a{left:10px}.node-c{left:20px}.node-b{right:8px}.section-heading{gap:10px}h2{font-size:25px}.experience-content{padding:15px}.arch-row.two{grid-template-columns:1fr}.arch-row.four{grid-template-columns:1fr 1fr}.architecture{padding:18px 10px}.lab-cards,.skills-layout{grid-template-columns:1fr}.language-row{align-items:flex-start;flex-direction:column;gap:6px}.quick-contact{line-height:2}.footer{padding:20px}.footer>span{order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* =====================================
+   DESKTOP TYPOGRAPHY UPGRADE
+   Mobile layout remains unchanged
+===================================== */
+
+@media (min-width: 761px) {
+
+  .site-header {
+    max-width: 1240px;
+  }
+
+  .section-wrap,
+  .footer {
+    max-width: 1200px;
+  }
+
+  .nav a {
+    font-size: 14px;
+  }
+
+  .hero {
+    gap: 65px;
+  }
+
+  .hero h1 {
+    font-size: 100px;
+  }
+
+  .hero-summary {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .role-line {
+    font-size: 16px;
+  }
+
+  .quick-contact {
+    font-size: 12px;
+  }
+
+  .section-heading h2 {
+    font-size: 36px;
+  }
+
+  .lead {
+    font-size: 26px;
+  }
+
+  .body-copy {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .experience h3 {
+    font-size: 20px;
+  }
+
+  .experience ul {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .experience time,
+  .company {
+    font-size: 13px;
+  }
+
+  .lab-intro h3 {
+    font-size: 25px;
+  }
+
+  .lab-card h4 {
+    font-size: 17px;
+  }
+
+  .lab-card p {
+    font-size: 13px;
+  }
+
+  .skill-group h3 {
+    font-size: 18px;
+  }
+
+  .skill-tags span,
+  .mini-tags span {
+    font-size: 11px;
+    padding: 7px 11px;
+  }
+
+  .education-card h3 {
+    font-size: 17px;
+  }
+
+  .education-card p {
+    font-size: 13px;
+  }
+
+  .contact-inner h2 {
+    font-size: 62px;
+  }
+
+  .contact-inner > p {
+    font-size: 15px;
+  }
+}
